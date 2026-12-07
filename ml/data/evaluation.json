@@ -1,0 +1,115 @@
+{
+  "samples": 5000,
+  "train_samples": 4000,
+  "test_samples": 1000,
+  "accuracy": 0.971,
+  "labels": [
+    "OFF",
+    "ECO",
+    "COOL",
+    "DRY"
+  ],
+  "classification_report": {
+    "OFF": {
+      "precision": 0.971764705882353,
+      "recall": 0.9856801909307876,
+      "f1-score": 0.9786729857819905,
+      "support": 419.0
+    },
+    "ECO": {
+      "precision": 0.9918032786885246,
+      "recall": 0.9236641221374046,
+      "f1-score": 0.9565217391304348,
+      "support": 131.0
+    },
+    "COOL": {
+      "precision": 0.9660574412532638,
+      "recall": 0.9893048128342246,
+      "f1-score": 0.9775429326287979,
+      "support": 374.0
+    },
+    "DRY": {
+      "precision": 0.9571428571428572,
+      "recall": 0.881578947368421,
+      "f1-score": 0.9178082191780822,
+      "support": 76.0
+    },
+    "accuracy": 0.971,
+    "macro avg": {
+      "precision": 0.9716920707417497,
+      "recall": 0.9450570183177094,
+      "f1-score": 0.9576364691798264,
+      "support": 1000.0
+    },
+    "weighted avg": {
+      "precision": 0.9711439814444803,
+      "recall": 0.971,
+      "f1-score": 0.9707228103294455,
+      "support": 1000.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      413,
+      1,
+      5,
+      0
+    ],
+    [
+      5,
+      121,
+      3,
+      2
+    ],
+    [
+      3,
+      0,
+      370,
+      1
+    ],
+    [
+      4,
+      0,
+      5,
+      67
+    ]
+  ],
+  "feature_importance": [
+    {
+      "feature": "T",
+      "importance": 0.34881990562789694
+    },
+    {
+      "feature": "H",
+      "importance": 0.20386734943744111
+    },
+    {
+      "feature": "idle_min",
+      "importance": 0.19243869231767782
+    },
+    {
+      "feature": "feels",
+      "importance": 0.14266828851225308
+    },
+    {
+      "feature": "co2",
+      "importance": 0.05009741313854448
+    },
+    {
+      "feature": "presence",
+      "importance": 0.0239847029560376
+    },
+    {
+      "feature": "lux",
+      "importance": 0.016834632165099696
+    },
+    {
+      "feature": "h_sin",
+      "importance": 0.011122002490026575
+    },
+    {
+      "feature": "h_cos",
+      "importance": 0.010167013355022835
+    }
+  ]
+}
