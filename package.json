@@ -1,0 +1,16 @@
+{
+  "name": "greenhouse-agro-control-center",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GreenHouse Agro IoT monitoring, ML testing, and MQTT control center",
+  "packageManager": "pnpm@11.0.0",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "mqtt": "^5.10.3",
+    "mysql2": "^3.12.0"
+  }
+}

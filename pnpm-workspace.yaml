@@ -1,0 +1,4 @@
+allowBuilds:
+  mqtt: true
+  mysql2: true
+  express: true

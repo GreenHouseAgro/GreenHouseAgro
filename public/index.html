@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#09131f" />
+  <title>GreenHouse Agro · Control Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark"><span></span><span></span><span></span></div>
+        <div><strong>GreenHouse</strong><small>AGRO CONTROL</small></div>
+      </div>
+      <div class="sidebar-rule"></div>
+      <p class="nav-label">Workspace</p>
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="dashboard"><span class="nav-icon">◒</span>Overview</button>
+        <button class="nav-item" data-view="model"><span class="nav-icon">⌁</span>Model lab</button>
+        <button class="nav-item" data-view="history"><span class="nav-icon">▤</span>History</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="system-mini"><span class="pulse-dot"></span><div><small>System status</small><strong id="sidebarStatus">Checking…</strong></div></div>
+        <div class="version">v1.0 · ESP32 / MQTT</div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Operational console <span>/</span> Smart climate</p>
+          <h1 id="pageTitle">Room overview</h1>
+        </div>
+        <div class="topbar-actions">
+          <div class="connection-status" id="connectionStatus"><span class="status-dot"></span><span>Checking connection</span></div>
+          <button class="icon-button" id="refreshBtn" title="Refresh data">↻</button>
+        </div>
+      </header>
+
+      <section class="view active" id="view-dashboard">
+        <div class="notice" id="demoNotice">
+          <div class="notice-symbol">✦</div>
+          <div><strong>Bring the console to life</strong><p>No sensor packets yet. Seed a realistic 24-hour demo series while you configure the ESP32 and MQTT broker.</p></div>
+          <button class="button button-dark" id="seedBtn">Seed demo data</button>
+        </div>
+
+        <div class="metric-grid">
+          <article class="metric-card temperature"><div class="metric-head"><span>Temperature</span><span class="metric-symbol">°C</span></div><strong id="metricTemp">—</strong><small id="metricTempMeta">Waiting for telemetry</small><div class="metric-bar"><i id="tempBar"></i></div></article>
+          <article class="metric-card humidity"><div class="metric-head"><span>Humidity</span><span class="metric-symbol">RH</span></div><strong id="metricHumidity">—</strong><small id="metricHumidityMeta">Target 40–65%</small><div class="metric-bar"><i id="humidityBar"></i></div></article>
+          <article class="metric-card co2"><div class="metric-head"><span>CO₂ level</span><span class="metric-symbol">PPM</span></div><strong id="metricCo2">—</strong><small id="metricCo2Meta">Target below 1000 ppm</small><div class="metric-bar"><i id="co2Bar"></i></div></article>
+          <article class="metric-card mode"><div class="metric-head"><span>AC mode</span><span class="metric-symbol">LIVE</span></div><strong id="metricMode">—</strong><small id="metricModeMeta">ML prediction: —</small><div class="mode-pip" id="modePip"></div></article>
+        </div>
+
+        <div class="content-grid">
+          <article class="panel chart-panel">
+            <div class="panel-heading"><div><p class="eyebrow">Last 24 hours</p><h2>Climate trend</h2></div><div class="legend"><span><i class="legend-line temp-line"></i>Temperature</span><span><i class="legend-line co2-line"></i>CO₂</span></div></div>
+            <div class="chart-wrap"><canvas id="trendChart" height="260"></canvas><div class="chart-empty" id="chartEmpty">Telemetry history will appear here.</div></div>
+            <div class="chart-footer"><span id="chartRange">No data window</span><span class="mono" id="readingCount">0 readings</span></div>
+          </article>
+          <article class="panel controls-panel">
+            <div class="panel-heading"><div><p class="eyebrow">Command center</p><h2>AC control</h2></div><span class="safe-badge">SAFE LINK</span></div>
+            <p class="panel-copy">Manual commands are sent to <code>smartac/command</code>. Automatic mode returns control to the firmware.</p>
+            <div class="control-grid">
+              <button class="control-button auto" data-command="AUTO"><span class="control-icon">A</span><span>AUTO</span><small>Firmware rules</small></button>
+              <button class="control-button" data-command="OFF"><span class="control-icon">○</span><span>OFF</span><small>Stop cooling</small></button>
+              <button class="control-button" data-command="ECO"><span class="control-icon">⌁</span><span>ECO</span><small>Efficient cool</small></button>
+              <button class="control-button" data-command="COOL"><span class="control-icon">✧</span><span>COOL</span><small>Strong cooling</small></button>
+              <button class="control-button" data-command="DRY"><span class="control-icon">≈</span><span>DRY</span><small>Dehumidify</small></button>
+            </div>
+            <div class="last-command"><span>Last command</span><strong id="lastCommand">No commands yet</strong></div>
+          </article>
+        </div>
+
+        <div class="lower-grid">
+          <article class="panel alerts-panel"><div class="panel-heading"><div><p class="eyebrow">Attention queue</p><h2>Operational alerts</h2></div><span class="counter" id="alertCount">0</span></div><div id="alertsList" class="alerts-list"></div></article>
+          <article class="panel environment-panel"><div class="panel-heading"><div><p class="eyebrow">Room state</p><h2>Environment</h2></div></div><div class="environment-list"><div><span>Presence</span><strong id="presenceValue">—</strong></div><div><span>Light level</span><strong id="lightValue">—</strong></div><div><span>Ventilation</span><strong id="ventilationValue">—</strong></div><div><span>Last packet</span><strong id="lastPacket">—</strong></div></div></article>
+        </div>
+      </section>
+
+      <section class="view" id="view-model">
+        <div class="section-intro"><div><p class="eyebrow">Machine learning workspace</p><h2>Test the mode predictor</h2><p>Compare the trained Random Forest with the same firmware-rule fallback used when the model is unavailable.</p></div><button class="button button-accent" id="trainBtn">Train / refresh model</button></div>
+        <div class="model-grid"><article class="panel prediction-panel"><div class="panel-heading"><div><p class="eyebrow">Single reading</p><h2>Prediction input</h2></div><span class="safe-badge">LOCAL TEST</span></div><form id="predictionForm" class="prediction-form"><label>Temperature (°C)<input name="temperature" type="number" step="0.1" value="26.0" required></label><label>Humidity (%)<input name="humidity" type="number" step="1" value="65" required></label><label>Light (lux)<input name="light_lux" type="number" step="1" value="12000" required></label><label>CO₂ (ppm)<input name="co2_ppm" type="number" step="1" value="650" required></label><label>Presence<select name="presence"><option value="1">Detected</option><option value="0">Room empty</option></select></label><label>Idle minutes<input name="idle_min" type="number" step="1" value="0" required></label><label>Hour of day<input name="hour" type="number" min="0" max="23" step="1" value="14" required></label><button class="button button-dark full" type="submit">Run prediction</button></form><div class="prediction-result" id="predictionResult"><span class="result-placeholder">Enter a reading and run the model.</span></div></article><article class="panel result-panel"><div class="panel-heading"><div><p class="eyebrow">Model state</p><h2>Evaluation snapshot</h2></div><span class="model-badge" id="modelBadge">Not trained</span></div><div id="evaluationContent" class="evaluation-content"><div class="empty-state">Train the model to see accuracy, class-level metrics, confusion matrix, and feature importance.</div></div></article></div>
+      </section>
+
+      <section class="view" id="view-history">
+        <div class="section-intro"><div><p class="eyebrow">Stored readings</p><h2>Telemetry history</h2><p>The current window is backed by the project database. Use the controls to inspect stored sensor packets.</p></div><div class="range-controls"><button class="range-button active" data-hours="24">24h</button><button class="range-button" data-hours="72">3d</button><button class="range-button" data-hours="168">7d</button></div></div>
+        <article class="panel history-panel"><div class="table-wrap"><table><thead><tr><th>Timestamp</th><th>Temperature</th><th>Humidity</th><th>CO₂</th><th>Presence</th><th>AC mode</th><th>Source</th></tr></thead><tbody id="historyBody"><tr><td colspan="7" class="table-empty">No readings in this window.</td></tr></tbody></table></div></article>
+        <article class="panel command-history"><div class="panel-heading"><div><p class="eyebrow">Actuator audit</p><h2>Command history</h2></div></div><div id="commandHistory" class="command-list"></div></article>
+      </section>
+
+      <footer class="footer"><span>GreenHouse Agro Control Center</span><span class="mono">ESP32 · MQTT · Random Forest</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
